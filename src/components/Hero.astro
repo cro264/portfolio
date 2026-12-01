@@ -1,0 +1,170 @@
+---
+---
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Robotics researcher & engineer</div>
+    <h1 class="hero-title">From aircraft<br><em>to wearable robots.</em></h1>
+    <p class="hero-sub">
+      I'm Caitlin — an engineer at the intersection of aerospace systems, soft robotics, and human-centered design. Currently at NYU Tandon, building robotic garments for dancers and thinking deeply about how machines move with people.
+    </p>
+    <div class="hero-links">
+      <a href="#research" class="btn-primary">See my research</a>
+      <a href="mailto:cro264@nyu.edu" class="btn-ghost">Get in touch</a>
+    </div>
+    <div class="hero-interests">
+      <span>Soft robotics</span>
+      <span>Human-robot interaction</span>
+      <span>Arts & robotics</span>
+      <span>Co-design</span>
+    </div>
+  </div>
+
+  <!-- Decorative organic shape -->
+  <div class="hero-deco" aria-hidden="true">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="g1" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#E8A5B0" stop-opacity="0.5"/>
+          <stop offset="50%" stop-color="#9B8EC4" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#7FAF8E" stop-opacity="0.1"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="200" cy="200" rx="180" ry="160" fill="url(#g1)" transform="rotate(20 200 200)"/>
+      <ellipse cx="160" cy="220" rx="100" ry="80" fill="#C4799A" fill-opacity="0.12" transform="rotate(-15 160 220)"/>
+      <ellipse cx="250" cy="170" rx="80" ry="60" fill="#9B8EC4" fill-opacity="0.15" transform="rotate(35 250 170)"/>
+      <!-- Tendon lines — nod to garment/robotics work -->
+      <line x1="120" y1="100" x2="200" y2="300" stroke="#C4799A" stroke-width="1" stroke-opacity="0.3"/>
+      <line x1="200" y1="80" x2="250" y2="320" stroke="#9B8EC4" stroke-width="1" stroke-opacity="0.25"/>
+      <line x1="280" y1="110" x2="160" y2="310" stroke="#7FAF8E" stroke-width="1" stroke-opacity="0.2"/>
+      <circle cx="120" cy="100" r="4" fill="#C4799A" fill-opacity="0.5"/>
+      <circle cx="200" cy="80" r="4" fill="#9B8EC4" fill-opacity="0.5"/>
+      <circle cx="280" cy="110" r="4" fill="#7FAF8E" fill-opacity="0.5"/>
+      <circle cx="200" cy="300" r="4" fill="#C4799A" fill-opacity="0.4"/>
+      <circle cx="250" cy="320" r="4" fill="#9B8EC4" fill-opacity="0.4"/>
+      <circle cx="160" cy="310" r="4" fill="#7FAF8E" fill-opacity="0.4"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100vh - 56px);
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    align-items: center;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: rgba(196, 121, 154, 0.1);
+    border: 1px solid rgba(196, 121, 154, 0.25);
+    border-radius: 100px;
+    padding: 5px 14px;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 6vw, 72px);
+    color: var(--text-head);
+    margin-bottom: 24px;
+    max-width: 480px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-body);
+    max-width: 460px;
+    margin-bottom: 36px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    padding: 11px 24px;
+    border-radius: 100px;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-body);
+    border: 1px solid var(--border);
+    padding: 11px 24px;
+    border-radius: 100px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hero-interests span {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--bg-tint);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  .hero-deco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-deco svg {
+    width: 100%;
+    max-width: 360px;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 48px 24px 60px;
+      min-height: auto;
+      gap: 48px;
+    }
+    .hero-deco { order: -1; }
+    .hero-deco svg { max-width: 220px; margin: 0 auto; }
+    .hero-title { font-size: clamp(36px, 9vw, 52px); }
+  }
+</style>

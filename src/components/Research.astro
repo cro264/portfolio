@@ -1,0 +1,187 @@
+---
+const projects = [
+  {
+    date: "Sept 2026 – present",
+    lab: "PREMA Lab",
+    pi: "Prof. Nana Obayashi",
+    school: "NYU",
+    color: "rose",
+    title: "Robotic Garment for Dance",
+    desc: "Designing a wearable robotic garment for a contemporary dancer, exploring how soft robotics and fashion can create new forms of human-robot interaction. Building a corset mechanism with tendon-driven actuation.",
+    tags: ["Soft robotics", "Wearables", "HRI", "Fabrication"],
+    status: "Active"
+  },
+  {
+    date: "Jan – Aug 2026",
+    lab: "Applied Dynamics & Optimization Lab",
+    pi: "Prof. Joo Kim",
+    school: "NYU",
+    color: "lavender",
+    title: "Quadruped Co-Design Optimization",
+    desc: "Co-design optimization of a quadruped robot to balance environmental impact and locomotion energy efficiency. Ran Life Cycle Assessments (LCA) on quadruped components to define trajectory optimization parameters in the control loop.",
+    tags: ["Co-design", "Trajectory optimization", "LCA", "Quadruped"],
+    status: "Manuscript in progress"
+  },
+  {
+    date: "Mar – Dec 2019",
+    lab: "Contextual Robotics Institute, Morimoto Lab",
+    pi: "",
+    school: "UC San Diego",
+    color: "sage",
+    title: "Soft Surgical Robots & Vine Robots",
+    desc: "Fabricated custom parts and test environments for soft surgical robot development. Conducted performance tests on flexible vine robots — collecting pressure and velocity data to iterate on design.",
+    tags: ["Soft robotics", "Fabrication", "Vine robots", "Surgical robotics"],
+    status: "Undergraduate"
+  }
+];
+---
+
+<section class="research-section" id="research">
+  <div class="section-wrap">
+    <div class="section-header">
+      <h2>Research</h2>
+      <p class="section-sub">I work at the edges of robotics — where bodies, machines, and meaning intersect.</p>
+    </div>
+
+    <div class="research-list">
+      {projects.map((p) => (
+        <article class={`research-card card-${p.color}`}>
+          <div class="card-meta">
+            <span class="card-date">{p.date}</span>
+            <span class={`card-status status-${p.color}`}>{p.status}</span>
+          </div>
+          <h3 class="card-title">{p.title}</h3>
+          <div class="card-lab">{p.lab}{p.pi ? `, ${p.pi}` : ''} — {p.school}</div>
+          <p class="card-desc">{p.desc}</p>
+          <div class="card-tags">
+            {p.tags.map(t => <span class="tag">{t}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .research-section {
+    background: var(--bg-tint);
+    padding: 100px 48px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 56px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 480px;
+    font-style: italic;
+  }
+
+  .research-list {
+    display: grid;
+    gap: 20px;
+  }
+
+  .research-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .research-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .card-rose::before   { background: var(--rose); }
+  .card-lavender::before { background: var(--lavender); }
+  .card-sage::before   { background: var(--sage); }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .card-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .card-status {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .status-rose     { background: rgba(196,121,154,0.12); color: var(--rose); }
+  .status-lavender { background: rgba(155,142,196,0.12); color: var(--lavender); }
+  .status-sage     { background: rgba(127,175,142,0.12); color: var(--sage); }
+
+  .card-title {
+    font-size: 22px;
+    color: var(--text-head);
+    margin-bottom: 6px;
+  }
+
+  .card-lab {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .card-desc {
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--text-body);
+    max-width: 640px;
+    margin-bottom: 16px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: var(--bg-tint);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 9px;
+  }
+
+  @media (max-width: 600px) {
+    .research-section { padding: 64px 24px; }
+    .research-card { padding: 24px; }
+  }
+</style>

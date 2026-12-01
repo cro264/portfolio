@@ -1,0 +1,209 @@
+---
+const skillGroups = [
+  {
+    label: "Robotics & Simulation",
+    color: "rose",
+    items: ["MATLAB / Simulink", "MuJoCo", "Stable-Baselines3", "Gymnasium"]
+  },
+  {
+    label: "ML & Vision",
+    color: "lavender",
+    items: ["PyTorch", "Scikit-Learn", "OpenCV", "Open3D"]
+  },
+  {
+    label: "CAD & Fabrication",
+    color: "sage",
+    items: ["Catia 3DX", "SolidWorks", "Fusion 360", "Arduino"]
+  },
+  {
+    label: "Programming",
+    color: "mauve",
+    items: ["Python", "C++", "Git"]
+  }
+];
+---
+
+<section class="skills-section" id="skills">
+  <div class="skills-wrap">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      {skillGroups.map(g => (
+        <div class={`skill-group group-${g.color}`}>
+          <div class="group-label">{g.label}</div>
+          <ul class="group-items">
+            {g.items.map(i => <li>{i}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <h2>Let's talk.</h2>
+      <p>I'm always happy to chat about robotics research, wearable systems, collaborative projects, or what it's like building flying cars. Currently open to research collaborations and full-time roles in robotics.</p>
+      <div class="contact-links">
+        <a href="mailto:cro264@nyu.edu" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          cro264@nyu.edu
+        </a>
+        <a href="tel:" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.03 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          
+        </a>
+        <a href="https://www.linkedin.com/in/caitlinodulio/" target="_blank" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="contact-deco" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#E8A5B0" stroke-width="1" stroke-dasharray="4 6"/>
+        <circle cx="100" cy="100" r="45" fill="none" stroke="#9B8EC4" stroke-width="1" stroke-dasharray="4 6"/>
+        <circle cx="100" cy="100" r="20" fill="rgba(196,121,154,0.15)"/>
+        <circle cx="100" cy="100" r="6" fill="var(--accent)"/>
+        <line x1="100" y1="30" x2="100" y2="55" stroke="#E8A5B0" stroke-width="1.5"/>
+        <line x1="100" y1="145" x2="100" y2="170" stroke="#E8A5B0" stroke-width="1.5"/>
+        <line x1="30" y1="100" x2="55" y2="100" stroke="#9B8EC4" stroke-width="1.5"/>
+        <line x1="145" y1="100" x2="170" y2="100" stroke="#9B8EC4" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="footer-note">Built with Astro · Designed with care · © 2025 Caitlin Odulio</div>
+</section>
+
+<style>
+  /* Skills */
+  .skills-section {
+    background: var(--bg-tint);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 100px 48px;
+  }
+
+  .skills-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .skills-wrap h2 {
+    font-size: clamp(28px, 3.5vw, 40px);
+    margin-bottom: 40px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .group-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .group-rose .group-label     { color: var(--rose); }
+  .group-lavender .group-label { color: var(--lavender); }
+  .group-sage .group-label     { color: var(--sage); }
+  .group-mauve .group-label    { color: var(--accent); }
+
+  .group-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .group-items li {
+    font-size: 14px;
+    color: var(--text-body);
+  }
+
+  /* Contact */
+  .contact-section {
+    padding: 100px 48px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+
+  .contact-left h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin-bottom: 16px;
+  }
+
+  .contact-left p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-body);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--text-body);
+    transition: color 0.15s;
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  .contact-link svg { flex-shrink: 0; color: var(--text-muted); }
+
+  .contact-deco svg {
+    width: 100%;
+    max-width: 200px;
+    animation: spin-slow 30s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 700px) {
+    .skills-section  { padding: 64px 24px; }
+    .contact-section { padding: 64px 24px 48px; }
+    .contact-wrap    { grid-template-columns: 1fr; }
+    .contact-deco    { display: none; }
+  }
+</style>

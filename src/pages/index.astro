@@ -1,5 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const path = [
+  { period: "2017 – 2021", role: "B.S. Aerospace Engineering", place: "UC San Diego" },
+  { period: "2023 – 2025", role: "Flight Control & Systems Integration Engineer", place: "Supernal, Hyundai Motor Group" },
+  { period: "2025 – present", role: "Graduate Researcher, M.S. Electrical Engineering", place: "New York University" },
+  { period: "Spring 2027", role: "Robot RL Research Intern", place: "LAAS-CNRS", upcoming: true }
+];
 ---
 <Layout title="" page="about">
 
@@ -21,7 +28,7 @@ import Layout from '../layouts/Layout.astro';
       -->
 
       <img
-          src="public/profpic.jpg"
+          src="/profpic.JPG"
           alt="Caitlin Odulio"
           class="profile-photo"
         />
@@ -32,8 +39,22 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <p class="hero-bio">
-        Webiste update coming soon!
+        I'm an aerospace engineer turned robotics researcher. After helping
+        build electric aircraft, I returned to school to explore control,
+        morphology, and human-robot interaction.
       </p>
+
+      <ol class="path">
+        {path.map((s) => (
+          <li class:list={[{ upcoming: s.upcoming }]}>
+            <span class="path-period">{s.period}</span>
+            <span>
+              <span class="path-role">{s.role}</span>
+              <span class="path-place">{s.place}{s.upcoming && <em> · Upcoming</em>}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
 
       <div class="hero-interests">
         <span>Soft robotics</span>
@@ -171,6 +192,22 @@ import Layout from '../layouts/Layout.astro';
     max-width: 540px;
     margin-bottom: 28px;
   }
+
+  .path {
+    list-style: none; max-width: 540px;
+    margin-bottom: 28px;
+    border-left: 2px solid var(--border);
+  }
+  .path li {
+    display: grid; grid-template-columns: 110px 1fr;
+    gap: 12px; padding: 7px 0 7px 16px;
+    margin-left: -2px; border-left: 2px solid transparent;
+  }
+  .path li.upcoming { border-left-color: var(--accent); }
+  .path-period { font-size: 12.5px; line-height: 22px; color: var(--text-muted); }
+  .path-role { display: block; font-size: 14.5px; line-height: 22px; font-weight: 500; color: var(--text-head); }
+  .path-place { display: block; font-size: 13px; color: var(--text-body); }
+  .path-place em { color: var(--accent); }
 
   .hero-interests {
     display: flex; flex-wrap: wrap; gap: 7px;

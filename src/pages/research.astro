@@ -1,39 +1,46 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+// To add photos or videos to a project: put the files in public/research/ and list them, e.g.
+//   media: [{ src: "/research/garment-demo.mp4", alt: "Dancer wearing the garment" }]
+// .mp4 / .webm files show as video players; anything else shows as an image.
 const projects = [
   {
     date: "Sept 2026 – present",
     lab: "PREMA Lab",
-    pi: "Prof. Nana Obayashi",
+    pi: "Dr. Nana Obayashi",
     school: "New York University",
     color: "rose",
-    title: "Robotic Garment for Dance",
-    desc: "Designing a wearable robotic garment for a contemporary dancer, exploring how soft robotics and fashion can create new forms of human-robot interaction. Building a corset mechanism with tendon-driven actuation and sewing tendon-driven visuals onto the garment.",
-    tags: ["Soft robotics", "Wearables", "HRI", "Fabrication"],
-    status: "Active"
+    title: "Heart Rate Responsive Dance Garment",
+    desc: "A wearable robotic garment that responds to a contemporary dancer's heart rate, exploring how soft robotics and fashion can open new forms of human-robot interaction. Tendon-driven actuation moves a corset mechanism and visual elements sewn into the garment.",
+    tags: ["Soft robotics", "Wearables", "Tendon-driven actuation", "HRI", "Fabrication"],
+    status: "Active",
+    github: "https://github.com/Prema-Lab/DancingGarment",
+    media: []
   },
   {
     date: "Jan – Aug 2026",
-    lab: "Applied Dynamics & Optimization Lab",
-    pi: "Prof. Joo Kim",
+    lab: "Applied Dynamics & Optimization Lab (ADOL)",
+    pi: "Dr. Joo Kim",
     school: "New York University",
     color: "lavender",
-    title: "Quadruped Co-Design Optimization",
-    desc: "Co-design optimization of a quadruped robot to balance environmental impact and locomotion energy efficiency. Ran Life Cycle Assessments (LCA) on quadruped components to define trajectory optimization parameters in the control loop.",
-    tags: ["Co-design", "Trajectory optimization", "LCA", "Quadruped"],
-    status: "Manuscript in progress"
+    title: "Co-Design of a Life Cycle Aware Quadruped",
+    desc: "Co-design optimization of a quadruped robot that balances environmental impact with locomotion energy efficiency, using life cycle assessment of its components to inform trajectory optimization. The journal manuscript is written and will be submitted in the coming months.",
+    tags: ["Co-design", "Trajectory optimization", "Life cycle assessment", "Legged robots"],
+    status: "Journal paper in preparation",
+    media: []
   },
   {
-    date: "Mar – Dec 2019",
-    lab: "Contextual Robotics Institute, Morimoto Lab",
+    date: "",
+    lab: "In collaboration with the Conservation Center, NYU Institute of Fine Arts",
     pi: "",
-    school: "UC San Diego",
+    school: "",
     color: "sage",
-    title: "Soft Surgical Robots & Vine Robots",
-    desc: "Fabricated custom parts and test environments for soft surgical robot development. Conducted performance tests on flexible vine robots — collecting pressure and velocity data to iterate on design and analyze system behavior.",
-    tags: ["Soft robotics", "Fabrication", "Vine robots", "Surgical robotics"],
-    status: "Undergraduate"
+    title: "3D Reconstruction of Cultural Artifacts",
+    desc: "Choosing the most useful camera views to reconstruct an Islamic vessel from the late 12th or early 13th century, using images captured with a teleoperated robot. With only 50 of 200 images, favoring views of feature-dense regions reduced reconstruction error (Chamfer distance) by 26.8% compared with coverage-based selection.",
+    tags: ["Structure-from-Motion", "COLMAP", "View selection", "Point clouds", "Computer vision"],
+    status: "Collaboration",
+    media: []
   }
 ];
 ---
@@ -51,12 +58,22 @@ const projects = [
           </div>
           <h2 class="card-title">{p.title}</h2>
           <div class="card-lab">
-            {p.lab}{p.pi ? `, ${p.pi}` : ''} — {p.school}
+            {[p.lab, p.pi, p.school].filter(Boolean).join(' · ')}
           </div>
           <p class="card-desc">{p.desc}</p>
           <div class="card-tags">
             {p.tags.map(t => <span class="tag">{t}</span>)}
           </div>
+          {p.github && (
+            <a href={p.github} class="card-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+          )}
+          {p.media.length > 0 && (
+            <div class="card-media">
+              {p.media.map(m => /\.(mp4|webm)$/i.test(m.src)
+                ? <video src={m.src} aria-label={m.alt} controls muted playsinline preload="metadata"></video>
+                : <img src={m.src} alt={m.alt} loading="lazy" />)}
+            </div>
+          )}
         </article>
       ))}
     </div>
@@ -105,6 +122,16 @@ const projects = [
     color: var(--text-body); max-width: 640px; margin-bottom: 16px;
   }
   .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-link { display: inline-block; margin-top: 16px; font-size: 13.5px; font-weight: 500; color: var(--accent); }
+  .card-link:hover { text-decoration: underline; }
+  .card-media {
+    display: grid; gap: 12px; margin-top: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  }
+  .card-media :is(img, video) {
+    width: 100%; aspect-ratio: 4 / 3;
+    object-fit: cover; border-radius: 10px;
+  }
 
   @media (max-width: 640px) {
     .research-card { padding: 24px; }

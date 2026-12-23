@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Contact" page="contact">
   <div class="page-wrap contact-page">
 
-    <h1 class="page-title">Let's talk</h1>
+    <h1 class="page-title">Contact</h1>
 
     <div class="contact-grid">
       <div class="contact-left">
@@ -35,18 +35,6 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
 
-      <div class="contact-deco" aria-hidden="true">
-        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="120" cy="120" r="90" fill="none" stroke="#E8A5B0" stroke-width="1" stroke-dasharray="5 7"/>
-          <circle cx="120" cy="120" r="58" fill="none" stroke="#9B8EC4" stroke-width="1" stroke-dasharray="5 7"/>
-          <circle cx="120" cy="120" r="26" fill="rgba(196,121,154,0.12)"/>
-          <circle cx="120" cy="120" r="7" fill="var(--accent)"/>
-          <line x1="120" y1="30" x2="120" y2="62" stroke="#E8A5B0" stroke-width="1.5"/>
-          <line x1="120" y1="178" x2="120" y2="210" stroke="#E8A5B0" stroke-width="1.5"/>
-          <line x1="30" y1="120" x2="62" y2="120" stroke="#9B8EC4" stroke-width="1.5"/>
-          <line x1="178" y1="120" x2="210" y2="120" stroke="#9B8EC4" stroke-width="1.5"/>
-        </svg>
-      </div>
     </div>
 
   </div>
@@ -56,10 +44,6 @@ import Layout from '../layouts/Layout.astro';
   .contact-page .page-title { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
 
   .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 240px;
-    gap: 64px;
-    align-items: center;
     margin-top: 48px;
     padding-top: 32px;
     border-top: 1px solid var(--border);
@@ -101,15 +85,4 @@ import Layout from '../layouts/Layout.astro';
   .contact-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; font-weight: 500; }
   .contact-value { font-size: 14px; color: var(--text-head); font-weight: 500; }
 
-  .contact-deco { display: flex; align-items: center; justify-content: center; }
-  .contact-deco svg {
-    width: 100%; max-width: 200px;
-    animation: spin-slow 30s linear infinite;
-  }
-  @keyframes spin-slow { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-
-  @media (max-width: 640px) {
-    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-    .contact-deco { display: none; }
-  }
 </style>

@@ -20,12 +20,12 @@ const projects = [
     github: "https://github.com/Prema-Lab/DancingGarment",
     demo: {
       src: "/research/garment-demo.mp4", poster: "/research/garment-demo.jpg", portrait: true,
-      caption: "Demo: the garment responding as heart rate rises"
+      caption: "The garment responding as heart rate rises"
     },
     process: [
-      { src: "/research/garment-designing.mp4", poster: "/research/garment-designing.jpg", caption: "Designing" },
+      { src: "/research/garment-sewing.mp4", poster: "/research/garment-sewing.jpg", caption: "Sewing" },
       { src: "/research/garment-prototyping.mp4", poster: "/research/garment-prototyping.jpg", caption: "Prototyping" },
-      { src: "/research/garment-sewing.mp4", poster: "/research/garment-sewing.jpg", caption: "Sewing" }
+      { src: "/research/garment-designing.mp4", poster: "/research/garment-designing.jpg", caption: "Designing" }
     ]
   },
   {
@@ -97,7 +97,7 @@ const projects = [
               <div class="process-grid">
                 {p.process.map(v => (
                   <figure>
-                    <video src={v.src} poster={v.poster} aria-label={`${v.caption}: ${p.title}`} data-autoplay controls loop muted playsinline preload="none"></video>
+                    <div class="tinted"><video src={v.src} poster={v.poster} aria-label={`${v.caption}: ${p.title}`} data-autoplay controls loop muted playsinline preload="none"></video></div>
                     <figcaption>{v.caption}</figcaption>
                   </figure>
                 ))}
@@ -112,23 +112,30 @@ const projects = [
 
 <script>
   // Play the looping clips only while on screen; leave them paused for reduced-motion users.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        const video = target as HTMLVideoElement;
-        if (isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      }
-    }, { threshold: 0.25 });
+  const io = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const video = target as HTMLVideoElement;
+      if (isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }
+  }, { threshold: 0.25 });
+  function watchClips() {
+    // Arriving from another page swaps the content in, which can leave videos in a failed state until reloaded.
+    document.querySelectorAll('video').forEach((v) => {
+      if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) v.load();
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
   }
+  watchClips(); // this visit
+  document.addEventListener('astro:page-load', watchClips); // returning from another page
 </script>
 
 <style>
   .research-list { display: grid; gap: 20px; }
 
   .research-card {
-    background: var(--bg);
+    background: rgba(250, 248, 245, 0.8);
     border: 1px solid var(--border);
     border-radius: 16px; padding: 32px;
     position: relative; overflow: hidden;
@@ -153,7 +160,7 @@ const projects = [
   .status-lavender { background: rgba(155,142,196,0.12); color: var(--lavender); }
   .status-sage     { background: rgba(127,175,142,0.12); color: var(--sage); }
 
-  .card-title { font-size: 22px; color: var(--text-head); margin-bottom: 6px; }
+  .card-title { font-weight: 500; font-size: 22px; color: var(--text-head); margin-bottom: 6px; }
   .card-lab { font-size: 12.5px; color: var(--text-muted); font-style: italic; margin-bottom: 14px; }
   .card-desc {
     font-size: 14.5px; line-height: 1.72;
@@ -163,23 +170,30 @@ const projects = [
   .card-link { display: inline-block; margin-top: 16px; font-size: 13.5px; font-weight: 500; color: var(--accent); }
   .card-link:hover { text-decoration: underline; }
   .card-main { display: grid; gap: 32px; }
-  .card-main.with-portrait { grid-template-columns: minmax(0, 1fr) 260px; }
+  .card-main.with-portrait { grid-template-columns: minmax(0, 1fr) 195px; }
 
   figure video {
     display: block; width: 100%;
     border-radius: 12px; background: var(--bg-tint);
   }
   .with-portrait video, .process-grid video { aspect-ratio: 9 / 16; object-fit: cover; }
+  /* Light purple wash over the process clips; clicks still reach the player */
+  .tinted { position: relative; }
+  .tinted::after {
+    content: ''; position: absolute; inset: 0;
+    border-radius: 12px; pointer-events: none;
+    background: rgba(158, 120, 232, 0.24);
+  }
   figcaption { font-size: 13px; color: var(--text-body); margin-top: 8px; text-align: center; }
 
   .card-process { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
-  .card-process h3 { font-size: 18px; margin-bottom: 16px; }
-  .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card-process h3 { font-weight: 500; font-size: 18px; margin-bottom: 16px; }
+  .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 75%; margin: 0 auto; }
 
   @media (max-width: 760px) {
     .card-main.with-portrait { grid-template-columns: 1fr; }
-    .with-portrait .card-demo { width: 100%; max-width: 280px; margin: 0 auto; }
-    .process-grid { gap: 8px; }
+    .with-portrait .card-demo { width: 100%; max-width: 210px; margin: 0 auto; }
+    .process-grid { gap: 8px; width: 100%; }
   }
 
   @media (max-width: 640px) {

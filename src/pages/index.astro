@@ -10,34 +10,15 @@ const path = [
 ---
 <Layout title="" page="about">
 
-  <!-- ── Hero ── -->
   <section class="hero">
+    <img src="/profpic.JPG" alt="Caitlin Odulio" class="profile-photo" />
+
+    <div class="hero-name-block">
+      <h1 class="hero-name">Caitlin Odulio</h1>
+      <p class="hero-subtitle">Robotics &amp; Aerospace Engineer</p>
+    </div>
+
     <div class="hero-text">
-
-      <!--
-        PROFILE PHOTO
-        ─────────────
-        1. Drop your photo into the `public/` folder, e.g. `public/profile.jpg`
-        2. Uncomment the <img> tag below and update the src to match your filename
-        3. The image will appear as a circle on desktop (left of your name) and
-           centered above your name on mobile.
-
-        
-
-        Tip: a square crop works best — aim for at least 400×400px.
-      -->
-
-      <img
-          src="/profpic.JPG"
-          alt="Caitlin Odulio"
-          class="profile-photo"
-        />
-
-      <div class="hero-name-block">
-        <h1 class="hero-name">Caitlin Odulio</h1>
-        <p class="hero-subtitle">Robotics &amp; Aerospace Engineer</p>
-      </div>
-
       <p class="hero-bio">
         Aerospace engineer turned robotics researcher. After working on eVTOL
         passenger aircraft, I returned to school for research in robot control,
@@ -69,104 +50,28 @@ const path = [
       </div>
     </div>
 
-    <div class="hero-deco" aria-hidden="true">
-      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="g1" cx="40%" cy="40%">
-            <stop offset="0%" stop-color="#E8A5B0" stop-opacity="0.5"/>
-            <stop offset="50%" stop-color="#9B8EC4" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="#7FAF8E" stop-opacity="0.1"/>
-          </radialGradient>
-        </defs>
-        <ellipse cx="200" cy="200" rx="180" ry="160" fill="url(#g1)" transform="rotate(20 200 200)"/>
-        <ellipse cx="160" cy="220" rx="100" ry="80" fill="#C4799A" fill-opacity="0.12" transform="rotate(-15 160 220)"/>
-        <ellipse cx="250" cy="170" rx="80" ry="60" fill="#9B8EC4" fill-opacity="0.15" transform="rotate(35 250 170)"/>
-        <line x1="120" y1="100" x2="200" y2="300" stroke="#C4799A" stroke-width="1" stroke-opacity="0.3"/>
-        <line x1="200" y1="80" x2="250" y2="320" stroke="#9B8EC4" stroke-width="1" stroke-opacity="0.25"/>
-        <line x1="280" y1="110" x2="160" y2="310" stroke="#7FAF8E" stroke-width="1" stroke-opacity="0.2"/>
-        <circle cx="120" cy="100" r="4" fill="#C4799A" fill-opacity="0.5"/>
-        <circle cx="200" cy="80" r="4" fill="#9B8EC4" fill-opacity="0.5"/>
-        <circle cx="280" cy="110" r="4" fill="#7FAF8E" fill-opacity="0.5"/>
-        <circle cx="200" cy="300" r="4" fill="#C4799A" fill-opacity="0.4"/>
-        <circle cx="250" cy="320" r="4" fill="#9B8EC4" fill-opacity="0.4"/>
-        <circle cx="160" cy="310" r="4" fill="#7FAF8E" fill-opacity="0.4"/>
-      </svg>
-    </div>
-  </section>
-
-  <!-- ── Skills ── -->
-  <section class="skills-section">
-    <div class="skills-wrap">
-      <h2 class="skills-title">Skills</h2>
-      <div class="skills-grid">
-
-        <div class="skill-group group-rose">
-          <div class="group-label">Robotics &amp; Simulation</div>
-          <ul class="group-items">
-            <li>MATLAB / Simulink</li>
-            <li>MuJoCo</li>
-            <li>Stable-Baselines3</li>
-            <li>Gymnasium</li>
-          </ul>
-        </div>
-
-        <div class="skill-group group-lavender">
-          <div class="group-label">ML &amp; Vision</div>
-          <ul class="group-items">
-            <li>PyTorch</li>
-            <li>Scikit-Learn</li>
-            <li>OpenCV</li>
-            <li>Open3D</li>
-          </ul>
-        </div>
-
-        <div class="skill-group group-sage">
-          <div class="group-label">CAD &amp; Fabrication</div>
-          <ul class="group-items">
-            <li>Catia 3DX</li>
-            <li>SolidWorks</li>
-            <li>Fusion 360</li>
-            <li>Arduino</li>
-          </ul>
-        </div>
-
-        <div class="skill-group group-mauve">
-          <div class="group-label">Programming</div>
-          <ul class="group-items">
-            <li>Python</li>
-            <li>C++</li>
-            <li>Git</li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
   </section>
 
 </Layout>
 
 <style>
-  /* ── Hero ── */
   .hero {
-    max-width: 1000px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 80px 48px 72px;
+    padding: 72px 48px;
     display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 64px;
-    align-items: center;
-    min-height: calc(100vh - 58px - 61px);
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    align-content: center;
+    min-height: calc(100vh - 58px - 68px);
   }
 
-  /* Profile photo — shown when uncommented */
   .profile-photo {
-    width: 120px;
-    height: 120px;
+    grid-row: 1 / 3;
+    width: 220px; height: 220px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid var(--border);
-    margin-bottom: 28px;
-    display: block;
   }
 
   .hero-name {
@@ -241,68 +146,16 @@ const path = [
   }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  .hero-deco { display: flex; align-items: center; justify-content: center; }
-  .hero-deco svg {
-    width: 100%; max-width: 300px;
-    animation: float 8s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
-  }
-
-  /* ── Skills ── */
-  .skills-section {
-    background: var(--bg-tint);
-    border-top: 1px solid var(--border);
-    padding: 72px 48px 80px;
-  }
-
-  .skills-wrap { max-width: 1000px; margin: 0 auto; }
-
-  .skills-title {
-    font-size: clamp(24px, 3vw, 36px);
-    margin-bottom: 36px;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px;
-  }
-
-  .skill-group {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px; padding: 22px;
-  }
-
-  .group-label {
-    font-size: 11.5px; font-weight: 600;
-    margin-bottom: 14px; padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .group-rose .group-label     { color: var(--rose); }
-  .group-lavender .group-label { color: var(--lavender); }
-  .group-sage .group-label     { color: var(--sage); }
-  .group-mauve .group-label    { color: var(--accent); }
-
-  .group-items {
-    list-style: none;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .group-items li { font-size: 14px; color: var(--text-body); }
-
-  /* ── Responsive ── */
   @media (max-width: 760px) {
     .hero {
-      grid-template-columns: 1fr;
-      padding: 48px 24px 56px;
+      grid-template-columns: 96px minmax(0, 1fr);
+      column-gap: 20px; row-gap: 24px;
+      padding: 40px 24px 56px;
       min-height: auto;
-      gap: 48px;
     }
-    .hero-deco { order: -1; }
-    .hero-deco svg { max-width: 200px; margin: 0 auto; }
-    .skills-section { padding: 56px 24px 64px; }
+    .profile-photo { grid-row: 1; width: 96px; height: 96px; }
+    .hero-name-block { align-self: center; }
+    .hero-subtitle { margin-bottom: 0; }
+    .hero-text { grid-column: 1 / -1; }
   }
 </style>

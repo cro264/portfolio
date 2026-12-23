@@ -1,0 +1,135 @@
+---
+// Soft drifting shapes behind every page. They shift with scroll and the mouse, some carry
+// a small two-link arm that reaches toward the cursor, and they glide to a new
+// arrangement when you change page. Still for visitors who prefer reduced motion.
+---
+<canvas id="bg-shapes" aria-hidden="true" transition:persist></canvas>
+
+<style>
+  #bg-shapes {
+    position: fixed; inset: 0; z-index: -1;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const ROSE = '196,121,154', LAVENDER = '155,142,196', ORANGE = '244,176,116', MAUVE = '232,165,176';
+
+  // size = radius as a share of the screen; depth = how strongly it reacts to scroll and mouse
+  const SHAPES = [
+    { color: LAVENDER, size: 0.17, depth: 0.5, arm: true },
+    { color: MAUVE,    size: 0.125, depth: 0.9, arm: false },
+    { color: ORANGE,    size: 0.14, depth: 0.7, arm: true },
+    { color: ROSE,     size: 0.075, depth: 1.3, arm: true },
+    { color: LAVENDER, size: 0.05, depth: 1.6, arm: false },
+  ];
+
+  // Where each shape sits on each page, as [x, y] shares of the screen
+  const LAYOUTS: Record<string, number[][]> = {
+    about:      [[0.90, 0.30], [0.77, 0.12], [0.06, 0.90], [0.83, 0.74], [0.05, 0.22]],
+    research:   [[0.04, 0.32], [0.95, 0.16], [0.95, 0.84], [0.06, 0.82], [0.62, 0.13]],
+    experience: [[0.93, 0.84], [0.03, 0.62], [0.95, 0.24], [0.60, 0.90], [0.50, 0.15]],
+    cv:         [[0.05, 0.84], [0.93, 0.62], [0.90, 0.14], [0.04, 0.30], [0.96, 0.92]],
+    contact:    [[0.78, 0.55], [0.93, 0.24], [0.06, 0.90], [0.58, 0.80], [0.56, 0.17]],
+  };
+
+  const canvas = document.getElementById('bg-shapes') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const mouse = { x: 0, y: 0, active: false };
+  let W = 0, H = 0, unit = 0, last = 0, clock = 0, scroll = 0, running = false;
+  let layout = LAYOUTS.about;
+  const state = SHAPES.map((_, i) => ({ x: 0, y: 0, hx: 0, hy: 0, phase: i * 1.9 }));
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    unit = Math.min(Math.max(W, H * 0.9), 1500) * (W < 700 ? 0.75 : 1);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(dt: number, snap = false) {
+    clock += dt;
+    const ease = snap ? 1 : 1 - Math.exp(-dt * 2.6);
+    scroll += (scrollY - scroll) * (snap ? 1 : 1 - Math.exp(-dt * 6));
+    ctx.clearRect(0, 0, W, H);
+
+    SHAPES.forEach((s, i) => {
+      const p = state[i], r = s.size * unit;
+      let tx = layout[i][0] * W + Math.sin(clock * 0.22 + p.phase) * 22;
+      let ty = layout[i][1] * H + Math.cos(clock * 0.18 + p.phase) * 22;
+      // scroll drift, held to a range so shapes never leave the page
+      ty -= Math.tanh((scroll * s.depth) / 1400) * H * 0.22;
+      if (mouse.active) {
+        tx += (mouse.x / W - 0.5) * -46 * s.depth;
+        ty += (mouse.y / H - 0.5) * -46 * s.depth;
+      }
+      p.x += (tx - p.x) * ease; p.y += (ty - p.y) * ease;
+
+      // Blob outline: a circle that slowly breathes and leans toward a nearby cursor
+      const n = 8, pts: number[][] = [];
+      const dx = mouse.x - p.x, dy = mouse.y - p.y, dist = Math.hypot(dx, dy) || 1;
+      const pull = mouse.active ? Math.max(0, 1 - dist / (r * 2.6)) : 0;
+      const spin = clock * 0.05 + p.phase + scroll * 0.0004 * s.depth;
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2 + spin;
+        const facing = Math.max(0, (Math.cos(a) * dx + Math.sin(a) * dy) / dist);
+        const rad = r * (1 + 0.10 * Math.sin(clock * 0.5 + k * 2.1 + p.phase) + 0.06 * Math.sin(clock * 0.31 + k * 3.7) + 0.16 * pull * facing);
+        pts.push([p.x + Math.cos(a) * rad, p.y + Math.sin(a) * rad]);
+      }
+      const g = ctx.createRadialGradient(p.x - r * 0.3, p.y - r * 0.35, r * 0.1, p.x, p.y, r * 1.2);
+      g.addColorStop(0, `rgba(${s.color},0.32)`);
+      g.addColorStop(1, `rgba(${s.color},0.10)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      pts.forEach((q, k) => {
+        const nx = pts[(k + 1) % n], pv = pts[(k + n - 1) % n];
+        if (k === 0) ctx.moveTo((pv[0] + q[0]) / 2, (pv[1] + q[1]) / 2);
+        ctx.quadraticCurveTo(q[0], q[1], (q[0] + nx[0]) / 2, (q[1] + nx[1]) / 2);
+      });
+      ctx.fill();
+
+      if (!s.arm) return;
+      // Two-link arm: the hand eases toward the cursor, the elbow is solved from it
+      const link = r * 0.62, reach = link * 1.9;
+      let gx = Math.cos(clock * 0.35 + p.phase) * reach * 0.75, gy = Math.sin(clock * 0.27 + p.phase) * reach * 0.75;
+      if (mouse.active) { const m = Math.min(reach, dist) / dist; gx = dx * m; gy = dy * m; }
+      p.hx += (gx - p.hx) * ease; p.hy += (gy - p.hy) * ease;
+      const d = Math.min(Math.max(Math.hypot(p.hx, p.hy), 1), link * 2);
+      const bend = Math.atan2(p.hy, p.hx) + Math.acos(d / (2 * link)) * (i % 2 ? -1 : 1);
+      const joints = [[p.x, p.y], [p.x + Math.cos(bend) * link, p.y + Math.sin(bend) * link], [p.x + p.hx, p.y + p.hy]];
+      ctx.strokeStyle = `rgba(${s.color},0.55)`; ctx.lineWidth = 1.25;
+      ctx.beginPath(); joints.forEach((j, k) => (k ? ctx.lineTo(j[0], j[1]) : ctx.moveTo(j[0], j[1]))); ctx.stroke();
+      ctx.fillStyle = `rgba(${s.color},0.8)`;
+      joints.forEach((j, k) => { ctx.beginPath(); ctx.arc(j[0], j[1], k === 2 ? 5 : 3.5, 0, Math.PI * 2); ctx.fill(); });
+    });
+  }
+
+  function frame(now: number) {
+    if (still.matches) { running = false; return; }
+    draw(Math.min((now - last) / 1000, 0.05));
+    last = now;
+    requestAnimationFrame(frame);
+  }
+  function start(snap = false) {
+    if (still.matches || snap) draw(0, true);
+    if (!still.matches && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+
+  let first = true;
+  resize();
+  addEventListener('resize', () => { resize(); if (still.matches) draw(0, true); });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse.active = false; });
+  still.addEventListener('change', () => start());
+  document.addEventListener('astro:page-load', () => {
+    layout = LAYOUTS[document.body.dataset.page || 'about'] || LAYOUTS.about;
+    start(first);
+    first = false;
+  });
+</script>

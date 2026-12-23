@@ -1,0 +1,187 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const skills = [
+  ["Robotics & Simulation", "MATLAB/Simulink, MuJoCo, Stable-Baselines3, Gymnasium"],
+  ["ML & Vision", "PyTorch, Scikit-Learn, OpenCV, Open3D"],
+  ["CAD & Fabrication", "Catia 3DX, SolidWorks, Fusion, Arduino"],
+  ["Programming", "Python, C++, Git"]
+];
+
+const sections = [
+  {
+    heading: "Education",
+    items: [
+      {
+        title: "M.S. Electrical Engineering", org: "New York University, Tandon School of Engineering",
+        date: "Sept 2025 – present",
+        points: ["GPA: 3.9", "Final-year M.S. student; expected graduation May 2027"]
+      },
+      {
+        title: "M.S. Mechanical Engineering, Controls/Robotics", org: "UC San Diego, Jacobs School of Engineering",
+        date: "2021 – Dec 2022", points: []
+      },
+      {
+        title: "B.S. Aerospace Engineering", org: "UC San Diego, Jacobs School of Engineering",
+        date: "2017 – 2021", points: []
+      },
+      {
+        title: "Coursework", org: "", date: "",
+        points: ["Reinforcement Learning, Machine Learning, State Estimation for Robots, Parametric System Identification, Dynamics/Control of Aerospace Vehicles, Intermediate OOP"]
+      }
+    ]
+  },
+  {
+    heading: "Research",
+    items: [
+      {
+        title: "Robot RL Research Intern", org: "LAAS-CNRS",
+        date: "Spring 2027 (upcoming)", points: []
+      },
+      {
+        title: "Graduate Research", org: "PREMA Lab, Prof. Nana Obayashi · New York University",
+        date: "Sept 2026 – present",
+        points: [
+          "Designing a robotic garment for a contemporary dancer and developing the research direction for a human-robot interaction project.",
+          "Fabricating a corset mechanism and sewing tendon-driven visuals on the garment."
+        ]
+      },
+      {
+        title: "Graduate Research", org: "Applied Dynamics and Optimization Laboratory, Prof. Joo Kim · New York University",
+        date: "Jan – Aug 2026",
+        points: [
+          "Co-Design Analysis of Quadruped Robots: Balancing Embodied Carbon with Locomotion Energy and Force Capacity. [Manuscript in progress]",
+          "Ran Life Cycle Assessments (LCA) for robot components like motors and battery to define a parametric model of the quadruped for use in the co-design control loop."
+        ]
+      },
+      {
+        title: "3D Reconstruction of a Cultural Heritage Artifact", org: "In collaboration with the Conservation Center, NYU Institute of Fine Arts",
+        date: "",
+        points: [
+          "Compared image selection policies for reconstructing an Islamic vessel from 200 robot-collected images using Structure-from-Motion (COLMAP).",
+          "Density-based selection reduced Chamfer distance by 26.8% compared with coverage-based selection for 50-image subsets."
+        ]
+      },
+      {
+        title: "Undergraduate Lab Assistant", org: "Contextual Robotics Institute, Morimoto Lab · UC San Diego",
+        date: "Mar – Dec 2019",
+        points: [
+          "Designed and fabricated custom parts and test environments to support the development of soft surgical robots.",
+          "Conducted performance tests for flexible vine robot research, collecting data on pressure and velocity to analyze and iterate vine design."
+        ]
+      }
+    ]
+  },
+  {
+    heading: "Experience",
+    items: [
+      {
+        title: "Flight Control Engineer", org: "Supernal, Hyundai Motor Group · Irvine, CA",
+        date: "Jan – Aug 2025",
+        points: [
+          "Designed and implemented a parameterized Simulink tool, reducing manual test writing time by 4–5×.",
+          "Wrote ~20 MATLAB verification tests for autonomous safety features and sensor failure handling to meet DO-160 approval milestone.",
+          "Refactored and debugged a large-scale Simulink control model to support a new prototype aircraft configuration."
+        ]
+      },
+      {
+        title: "Systems Integration Engineer", org: "Supernal, Hyundai Motor Group · Irvine, CA",
+        date: "July 2023 – May 2025",
+        points: [
+          "Led spatial integration of aircraft systems (avionics, structural, electrical wiring, flight tech, etc.) within the fuselage of the company's first air taxi prototype, using Catia 3DX as the primary design tool.",
+          "Conducted Hardware-in-the-Loop (HIL) testing for avionics and flight control systems, ensuring system reliability and compliance with performance requirements."
+        ]
+      },
+      {
+        title: "Mechanical Engineering Intern", org: "Alef Aeronautics · San Mateo, CA",
+        date: "Jan – June 2023",
+        points: [
+          "Mechanical development and assembly of the company's first electric flying car prototype, supporting first flight.",
+          "Designed and rapid-prototyped vehicle mechanisms, such as an accessible battery rack and passenger door hinge, to enhance functionality and user experience."
+        ]
+      },
+      {
+        title: "Graduate Teaching Assistant, Experimental Techniques", org: "UC San Diego",
+        date: "Spring & Fall 2022",
+        points: [
+          "Taught students experimental data acquisition, conditioning, and analysis using Arduino, electronic lab equipment, and circuits.",
+          "Graded 60 lab reports weekly for data presentation quality and technical correctness.",
+          "Received outstanding instructor and student feedback."
+        ]
+      }
+    ]
+  },
+  {
+    heading: "Leadership",
+    items: [
+      {
+        title: "Calculus and Physics Tutor", org: "AJ Tutoring · San Mateo, CA",
+        date: "Jan – July 2023",
+        points: [
+          "Taught Calculus and Physics; guided and challenged students through learning core concepts.",
+          "Organized individualized plans and set goals to prepare students for AP Tests."
+        ]
+      },
+      {
+        title: "STEM Mentor", org: "Anita Borg Leadership and Engagement Program · UC San Diego",
+        date: "2018 – 2019",
+        points: ["Mentored high school girls to engage them in pursuing engineering, encouraging academic success and preparation for college."]
+      }
+    ]
+  }
+];
+---
+<Layout title="CV" page="cv">
+  <div class="page-wrap">
+    <h1 class="page-title">CV</h1>
+
+    <section class="cv-section">
+      <h2>Skills</h2>
+      <dl class="cv-skills">
+        {skills.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}
+      </dl>
+    </section>
+
+    {sections.map((s) => (
+      <section class="cv-section">
+        <h2>{s.heading}</h2>
+        <div class="cv-items">
+          {s.items.map((i) => (
+            <div>
+              <div class="cv-head">
+                <h3>{i.title}</h3>
+                {i.date && <span class="cv-date">{i.date}</span>}
+              </div>
+              {i.org && <p class="cv-org">{i.org}</p>}
+              {i.points.length > 0 && <ul>{i.points.map((pt) => <li>{pt}</li>)}</ul>}
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .cv-section {
+    display: grid; grid-template-columns: 160px minmax(0, 1fr);
+    gap: 32px; margin-bottom: 48px;
+  }
+  .cv-section h2 { font-size: 22px; }
+  .cv-items { display: grid; gap: 28px; }
+  .cv-head { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
+  .cv-head h3 { font-size: 17px; line-height: 1.35; }
+  .cv-date { font-size: 12.5px; line-height: 23px; color: var(--text-muted); }
+  .cv-org { font-size: 13.5px; color: var(--text-muted); }
+  .cv-section ul { padding-left: 18px; margin-top: 8px; display: grid; gap: 5px; }
+  .cv-section li { font-size: 14px; line-height: 1.6; }
+  .cv-section li::marker { color: var(--accent); }
+  .cv-skills { display: grid; gap: 8px; font-size: 14px; }
+  .cv-skills div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 16px; }
+  .cv-skills dt { font-weight: 500; color: var(--text-head); }
+
+  @media (max-width: 760px) {
+    .cv-section { grid-template-columns: 1fr; gap: 16px; }
+    .cv-skills div { grid-template-columns: 1fr; }
+  }
+</style>

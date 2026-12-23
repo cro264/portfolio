@@ -122,7 +122,8 @@ const { title = "Caitlin Odulio", page = "" } = Astro.props;
     @media (max-width: 640px) {
       .site-nav { padding: 0 20px; }
       .nav-home { font-size: 15px; }
-      .nav-links a { font-size: 12px; padding: 5px 8px; }
+      .nav-links { gap: 0; }
+      .nav-links a { font-size: 12px; padding: 5px 6px; }
       .page-wrap { padding: 48px 24px 72px; }
       .site-footer { padding: 20px 24px; }
     }
@@ -139,6 +140,7 @@ const { title = "Caitlin Odulio", page = "" } = Astro.props;
       <li><a href="/" class:list={[{ active: page === 'about' }]}>About</a></li>
       <li><a href="/research" class:list={[{ active: page === 'research' }]}>Research</a></li>
       <li><a href="/experience" class:list={[{ active: page === 'experience' }]}>Experience</a></li>
+      <li><a href="/cv" class:list={[{ active: page === 'cv' }]}>CV</a></li>
       <li><a href="/contact" class:list={[{ active: page === 'contact' }]}>Contact</a></li>
     </ul>
   </nav>

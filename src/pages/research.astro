@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// To add photos or videos to a project: put the files in public/research/ and list them, e.g.
-//   media: [{ src: "/research/garment-demo.mp4", alt: "Dancer wearing the garment" }]
-// .mp4 / .webm files show as video players; anything else shows as an image.
+// Every project has two video slots. Put files in public/research/ and fill them in:
+//   demo:    one main video. Set portrait: true for a vertical video (sits beside the text).
+//   process: looping clips in a row below, each with a caption.
+// A slot left as null / [] shows nothing on the page. Use .mp4 (not .mov) so every browser can play it.
 const projects = [
   {
     date: "Sept 2026 – present",
@@ -16,7 +17,15 @@ const projects = [
     tags: ["Soft robotics", "Wearables", "Tendon-driven actuation", "HRI", "Fabrication"],
     status: "Active",
     github: "https://github.com/Prema-Lab/DancingGarment",
-    media: []
+    demo: {
+      src: "/research/garment-demo.mp4", poster: "/research/garment-demo.jpg", portrait: true,
+      caption: "Demo: the garment responding as heart rate rises"
+    },
+    process: [
+      { src: "/research/garment-designing.mp4", poster: "/research/garment-designing.jpg", caption: "Designing" },
+      { src: "/research/garment-prototyping.mp4", poster: "/research/garment-prototyping.jpg", caption: "Prototyping" },
+      { src: "/research/garment-sewing.mp4", poster: "/research/garment-sewing.jpg", caption: "Sewing" }
+    ]
   },
   {
     date: "Jan – Aug 2026",
@@ -28,7 +37,8 @@ const projects = [
     desc: "Co-design optimization of a quadruped robot that balances environmental impact with locomotion energy efficiency, using life cycle assessment of its components to inform trajectory optimization. The journal manuscript is written and will be submitted in the coming months.",
     tags: ["Co-design", "Trajectory optimization", "Life cycle assessment", "Legged robots"],
     status: "Journal paper in preparation",
-    media: []
+    demo: null,
+    process: []
   },
   {
     date: "",
@@ -40,14 +50,14 @@ const projects = [
     desc: "Choosing the most useful camera views to reconstruct an Islamic vessel from the late 12th or early 13th century, using images captured with a teleoperated robot. With only 50 of 200 images, favoring views of feature-dense regions reduced reconstruction error (Chamfer distance) by 26.8% compared with coverage-based selection.",
     tags: ["Structure-from-Motion", "COLMAP", "View selection", "Point clouds", "Computer vision"],
     status: "Collaboration",
-    media: []
+    demo: null,
+    process: []
   }
 ];
 ---
 <Layout title="Research" page="research">
   <div class="page-wrap">
     <h1 class="page-title">Research</h1>
-    <p class="page-intro">bridging morphology, controls, and interaction</p>
 
     <div class="research-list">
       {projects.map((p) => (
@@ -56,23 +66,39 @@ const projects = [
             <span class="card-date">{p.date}</span>
             <span class={`card-status status-${p.color}`}>{p.status}</span>
           </div>
-          <h2 class="card-title">{p.title}</h2>
-          <div class="card-lab">
-            {[p.lab, p.pi, p.school].filter(Boolean).join(' · ')}
-          </div>
-          <p class="card-desc">{p.desc}</p>
-          <div class="card-tags">
-            {p.tags.map(t => <span class="tag">{t}</span>)}
-          </div>
-          {p.github && (
-            <a href={p.github} class="card-link" target="_blank" rel="noopener">View on GitHub ↗</a>
-          )}
-          {p.media.length > 0 && (
-            <div class="card-media">
-              {p.media.map(m => /\.(mp4|webm)$/i.test(m.src)
-                ? <video src={m.src} aria-label={m.alt} controls muted playsinline preload="metadata"></video>
-                : <img src={m.src} alt={m.alt} loading="lazy" />)}
+          <div class:list={["card-main", { "with-portrait": p.demo?.portrait }]}>
+            <div>
+              <h2 class="card-title">{p.title}</h2>
+              <div class="card-lab">
+                {[p.lab, p.pi, p.school].filter(Boolean).join(' · ')}
+              </div>
+              <p class="card-desc">{p.desc}</p>
+              <div class="card-tags">
+                {p.tags.map(t => <span class="tag">{t}</span>)}
+              </div>
+              {p.github && (
+                <a href={p.github} class="card-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+              )}
             </div>
+            {p.demo && (
+              <figure class="card-demo">
+                <video src={p.demo.src} poster={p.demo.poster} aria-label={p.demo.caption} controls loop muted playsinline preload="none"></video>
+                <figcaption>{p.demo.caption}</figcaption>
+              </figure>
+            )}
+          </div>
+          {p.process.length > 0 && (
+            <section class="card-process">
+              <h3>The process</h3>
+              <div class="process-grid">
+                {p.process.map(v => (
+                  <figure>
+                    <video src={v.src} poster={v.poster} aria-label={`${v.caption}: ${p.title}`} data-autoplay controls loop muted playsinline preload="none"></video>
+                    <figcaption>{v.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
           )}
         </article>
       ))}
@@ -80,13 +106,21 @@ const projects = [
   </div>
 </Layout>
 
-<style>
-  .page-intro {
-    font-size: 15px; color: var(--text-muted);
-    font-style: italic; margin-top: -28px;
-    margin-bottom: 48px; max-width: 500px;
+<script>
+  // Play the looping clips only while on screen; leave them paused for reduced-motion users.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const video = target as HTMLVideoElement;
+        if (isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      }
+    }, { threshold: 0.25 });
+    document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
   }
+</script>
 
+<style>
   .research-list { display: grid; gap: 20px; }
 
   .research-card {
@@ -124,13 +158,24 @@ const projects = [
   .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .card-link { display: inline-block; margin-top: 16px; font-size: 13.5px; font-weight: 500; color: var(--accent); }
   .card-link:hover { text-decoration: underline; }
-  .card-media {
-    display: grid; gap: 12px; margin-top: 24px;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  .card-main { display: grid; gap: 32px; }
+  .card-main.with-portrait { grid-template-columns: minmax(0, 1fr) 260px; }
+
+  figure video {
+    display: block; width: 100%;
+    border-radius: 12px; background: var(--bg-tint);
   }
-  .card-media :is(img, video) {
-    width: 100%; aspect-ratio: 4 / 3;
-    object-fit: cover; border-radius: 10px;
+  .with-portrait video, .process-grid video { aspect-ratio: 9 / 16; object-fit: cover; }
+  figcaption { font-size: 13px; color: var(--text-body); margin-top: 8px; text-align: center; }
+
+  .card-process { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .card-process h3 { font-size: 18px; margin-bottom: 16px; }
+  .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+  @media (max-width: 760px) {
+    .card-main.with-portrait { grid-template-columns: 1fr; }
+    .with-portrait .card-demo { width: 100%; max-width: 280px; margin: 0 auto; }
+    .process-grid { gap: 8px; }
   }
 
   @media (max-width: 640px) {

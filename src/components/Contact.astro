@@ -1,10 +1,6 @@
----
-import Layout from '../layouts/Layout.astro';
----
-<Layout title="Contact" page="contact">
-  <div class="page-wrap contact-page">
+<section id="contact" class="page-wrap contact-page" data-section>
 
-    <h1 class="page-title">Contact</h1>
+    <h2 class="page-title">Contact</h2>
 
     <div class="contact-grid">
       <div class="contact-left">
@@ -37,10 +33,10 @@ import Layout from '../layouts/Layout.astro';
 
     </div>
 
-  </div>
-</Layout>
+</section>
 
 <style>
+  .contact-page { min-height: calc(100vh - 58px - 66px); }
   .contact-page .page-title { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
 
   .contact-grid {

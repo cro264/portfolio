@@ -35,6 +35,7 @@ const { title = "Caitlin Odulio", page = "" } = Astro.props;
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    [data-section] { scroll-margin-top: 58px; }
 
     body {
       background: var(--bg);
@@ -133,6 +134,7 @@ const { title = "Caitlin Odulio", page = "" } = Astro.props;
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
   </style>
@@ -140,13 +142,13 @@ const { title = "Caitlin Odulio", page = "" } = Astro.props;
 <body data-page={page}>
   <Background />
   <nav class="site-nav">
-    <a href="/" class="nav-home">Caitlin Odulio</a>
+    <a href="/#about" class="nav-home">Caitlin Odulio</a>
     <ul class="nav-links">
-      <li><a href="/" class:list={[{ active: page === 'about' }]}>About</a></li>
-      <li><a href="/research" class:list={[{ active: page === 'research' }]}>Research</a></li>
-      <li><a href="/experience" class:list={[{ active: page === 'experience' }]}>Experience</a></li>
+      <li><a href="/#about" class:list={[{ active: page === 'about' }]}>About</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/#contact">Contact</a></li>
       <li><a href="/cv" class:list={[{ active: page === 'cv' }]}>CV</a></li>
-      <li><a href="/contact" class:list={[{ active: page === 'contact' }]}>Contact</a></li>
     </ul>
   </nav>
 
@@ -157,5 +159,25 @@ const { title = "Caitlin Odulio", page = "" } = Astro.props;
   <footer class="site-footer">
     © 2026 Caitlin Odulio · Built with Astro
   </footer>
+
+  <script>
+    // Highlight the menu item for the section in view, and tell the background to rearrange.
+    function updateSection() {
+      const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+      if (!sections.length) return; // the CV page has no sections
+      const line = scrollY + innerHeight * 0.4;
+      let current = sections.filter((s) => s.offsetTop <= line).pop() || sections[0];
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+      if (document.body.dataset.page === current.id) return;
+      document.body.dataset.page = current.id;
+      document.querySelectorAll('.nav-links a').forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === `/#${current.id}`);
+      });
+      document.dispatchEvent(new Event('section-change'));
+    }
+    addEventListener('scroll', updateSection, { passive: true });
+    addEventListener('resize', updateSection);
+    document.addEventListener('astro:page-load', updateSection);
+  </script>
 </body>
 </html>

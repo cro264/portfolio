@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 
 // Every project has two video slots. Put files in public/research/ and fill them in:
-//   demo:    one main video. Set portrait: true for a vertical video (sits beside the text).
+//   demo:    one main video. Set portrait: true for a vertical video (sits beside the text);
+//            add ratio if it isn't 9 / 16.
 //   process: looping clips in a row below, each with a caption.
 // A slot left as null / [] shows nothing on the page. Use .mp4 (not .mov) so every browser can play it.
 const projects = [
@@ -50,7 +51,10 @@ const projects = [
     desc: "Choosing the most useful camera views to reconstruct an Islamic vessel from the late 12th or early 13th century, using images captured with a teleoperated robot. With only 50 of 200 images, favoring views of feature-dense regions reduced reconstruction error (Chamfer distance) by 26.8% compared with coverage-based selection.",
     tags: ["Structure-from-Motion", "COLMAP", "View selection", "Point clouds", "Computer vision"],
     status: "Collaboration",
-    demo: null,
+    demo: {
+      src: "/research/vessel-reconstruction.mp4", poster: "/research/vessel-reconstruction.jpg", portrait: true, ratio: "3 / 4",
+      caption: "3D point cloud reconstruction of the vessel"
+    },
     process: []
   }
 ];
@@ -82,7 +86,7 @@ const projects = [
             </div>
             {p.demo && (
               <figure class="card-demo">
-                <video src={p.demo.src} poster={p.demo.poster} aria-label={p.demo.caption} controls loop muted playsinline preload="none"></video>
+                <video style={p.demo.ratio && `aspect-ratio: ${p.demo.ratio}`} src={p.demo.src} poster={p.demo.poster} aria-label={p.demo.caption} controls loop muted playsinline preload="none"></video>
                 <figcaption>{p.demo.caption}</figcaption>
               </figure>
             )}

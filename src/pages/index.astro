@@ -14,7 +14,10 @@ const path = [
 <Layout title="" page="about">
 
   <section id="about" class="hero" data-section>
-    <img src="/profpic.JPG" alt="Caitlin Odulio" class="profile-photo" />
+    <div class="photo">
+      <span class="photo-bubble" aria-hidden="true"></span>
+      <img src="/profpic.JPG" alt="Caitlin Odulio" class="profile-photo" />
+    </div>
 
     <div class="hero-name-block">
       <h1 class="hero-name">Caitlin Odulio</h1>
@@ -68,12 +71,41 @@ const path = [
     min-height: calc(100vh - 58px - 68px);
   }
 
-  .profile-photo {
+  .photo {
+    --size: 220px;
     grid-row: 1 / 3;
-    width: 220px; height: 220px;
+    position: relative;
+    width: var(--size); height: var(--size);
+  }
+  .profile-photo {
+    position: relative;
+    width: 100%; height: 100%;
     border-radius: 50%;
     object-fit: cover;
   }
+
+  /* Purple bubble that peeks out around the photo, slowly drifting and changing shape */
+  .photo-bubble {
+    position: absolute; inset: calc(var(--size) * -0.085);
+    background: radial-gradient(circle at 30% 25%, rgba(155, 142, 196, 0.42), rgba(155, 142, 196, 0.24)); /* same lavender as the background shapes */
+    border-radius: 50%;
+    animation:
+      bubble-shape 11s ease-in-out infinite alternate,
+      bubble-drift 9s ease-in-out infinite,
+      bubble-turn 40s linear infinite;
+  }
+  @keyframes bubble-shape {
+    0%   { border-radius: 47% 53% 56% 44% / 52% 46% 54% 48%; }
+    50%  { border-radius: 55% 45% 46% 54% / 45% 55% 47% 53%; }
+    100% { border-radius: 45% 55% 52% 48% / 55% 48% 52% 45%; }
+  }
+  @keyframes bubble-drift {
+    0%, 100% { translate: 2% -2%; }
+    25%      { translate: 3% 2.5%; }
+    50%      { translate: -2% 3%; }
+    75%      { translate: -3% -2%; }
+  }
+  @keyframes bubble-turn { to { rotate: 360deg; } }
 
   .hero-name {
     font-size: clamp(30px, 6vw, 40px);
@@ -132,7 +164,7 @@ const path = [
       padding: 40px 24px 56px;
       min-height: auto;
     }
-    .profile-photo { grid-row: 1; width: 96px; height: 96px; }
+    .photo { --size: 96px; grid-row: 1; }
     .hero-name-block { align-self: center; }
     .hero-subtitle { margin-bottom: 0; }
     .hero-text { grid-column: 1 / -1; }

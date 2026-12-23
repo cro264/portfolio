@@ -4,16 +4,43 @@ import Background from '../components/Background.astro';
 
 export interface Props {
   title?: string;
+  description?: string;
   page?: string;
 }
-const { title = "Caitlin Odulio", page = "" } = Astro.props;
+const {
+  title = "Caitlin Odulio",
+  description = "Aerospace engineer turned robotics researcher working on robot control, morphology, and human-robot interaction.",
+  page = "",
+} = Astro.props;
+const fullTitle = title ? `${title} — Caitlin Odulio` : "Caitlin Odulio";
+const url = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
+const image = new URL('/og.jpg', Astro.site);
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{title ? `${title} — Caitlin Odulio` : "Caitlin Odulio"}</title>
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+
+  <!-- Browser tab icon -->
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Link preview for LinkedIn, messages, etc. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Caitlin Odulio" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Caitlin Odulio, Robotics & Aerospace Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />

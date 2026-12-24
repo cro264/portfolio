@@ -34,10 +34,13 @@ const projects = [
     school: "New York University",
     color: "lavender",
     title: "Co-Design of a Life Cycle Aware Quadruped",
-    desc: "Co-design optimization of a quadruped robot that balances environmental impact with locomotion energy efficiency, using life cycle assessment of its components to inform trajectory optimization. The journal manuscript is written and will be submitted in the coming months.",
+    desc: "Co-design optimization of a quadruped robot that balances environmental impact with locomotion energy efficiency, using life cycle assessment of its components to inform trajectory optimization. The journal manuscript is written and will be submitted in the coming months. Beyond the paper, I began training a reinforcement learning (PPO) policy across different leg lengths using domain randomization, with the goal of comparing it against the trajectory optimization results.",
     tags: ["Co-design", "Trajectory optimization", "Life cycle assessment", "Legged robots"],
     status: "Journal paper in preparation",
-    demo: null,
+    demo: {
+      src: "/research/quadruped-walk.mp4", poster: "/research/quadruped-walk.jpg", portrait: true, ratio: "740 / 770",
+      caption: "PPO policy training across randomized leg lengths"
+    },
     process: []
   },
   {
